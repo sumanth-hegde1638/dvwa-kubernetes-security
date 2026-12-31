@@ -73,17 +73,17 @@ Components:
 
 
 
-- \*\*DVWA Deployment:\*\* Hosts the vulnerable PHP web application.
+- **DVWA Deployment:** Hosts the vulnerable PHP web application.
 
-- \*\*MariaDB Deployment:\*\* Stores application data.
+- **MariaDB Deployment:** Stores application data.
 
-- \*\*DVWA Service:\*\* Exposes the application internally.
+- **DVWA Service:** Exposes the application internally.
 
-- \*\*Database Service:\*\* Enables communication between DVWA and MariaDB.
+- **Database Service:** Enables communication between DVWA and MariaDB.
 
-- \*\*Persistent Volume Claim:\*\* Provides persistent database storage.
+- **Persistent Volume Claim:** Provides persistent database storage.
 
-- \*\*Kubernetes Secret:\*\* Stores database credentials.
+- **Kubernetes Secret:** Stores database credentials.
 
 
 
@@ -94,8 +94,6 @@ Components:
 ```text
 
 dvwa-kubernetes-security/
-
-├── DVWA/
 
 ├── k8s/
 
