@@ -1,0 +1,24 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+*.secret
+secrets.yaml
+secrets.yml
+
+# Kubernetes local configuration
+kubeconfig
+*.kubeconfig
+
+# Operating system files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
