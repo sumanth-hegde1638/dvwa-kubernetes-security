@@ -89,6 +89,8 @@ Components:
 
 ## 4. Project Structure
 
+DVWA is deployed using the official container image ghcr.io/digininja/dvwa:latest
+
 
 
 ```text
