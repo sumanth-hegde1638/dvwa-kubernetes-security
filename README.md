@@ -1,8 +1,8 @@
-\# DVWA Deployment and Security Testing on Kubernetes
+# DVWA Deployment and Security Testing on Kubernetes
 
 
 
-\## 1. Project Overview
+## 1. Project Overview
 
 
 
@@ -14,27 +14,27 @@ The objective is to deploy a vulnerable web application, configure its database,
 
 
 
-\## 2. Technologies Used
+## 2. Technologies Used
 
 
 
-\- Kubernetes
+- Kubernetes
 
-\- Minikube
+- Minikube
 
-\- Docker Desktop
+- Docker Desktop
 
-\- DVWA
+- DVWA
 
-\- MariaDB
+- MariaDB
 
-\- YAML
+- YAML
 
-\- Windows PowerShell
+- Windows PowerShell
 
 
 
-\## 3. Architecture
+## 3. Architecture
 
 
 
@@ -73,21 +73,21 @@ Components:
 
 
 
-\- \*\*DVWA Deployment:\*\* Hosts the vulnerable PHP web application.
+- \*\*DVWA Deployment:\*\* Hosts the vulnerable PHP web application.
 
-\- \*\*MariaDB Deployment:\*\* Stores application data.
+- \*\*MariaDB Deployment:\*\* Stores application data.
 
-\- \*\*DVWA Service:\*\* Exposes the application internally.
+- \*\*DVWA Service:\*\* Exposes the application internally.
 
-\- \*\*Database Service:\*\* Enables communication between DVWA and MariaDB.
+- \*\*Database Service:\*\* Enables communication between DVWA and MariaDB.
 
-\- \*\*Persistent Volume Claim:\*\* Provides persistent database storage.
+- \*\*Persistent Volume Claim:\*\* Provides persistent database storage.
 
-\- \*\*Kubernetes Secret:\*\* Stores database credentials.
+- \*\*Kubernetes Secret:\*\* Stores database credentials.
 
 
 
-\## 4. Project Structure
+## 4. Project Structure
 
 
 
@@ -129,25 +129,25 @@ dvwa-kubernetes-security/
 
 
 
-\## 5. Kubernetes Deployment
+## 5. Kubernetes Deployment
 
 
 
-\### Prerequisites
+### Prerequisites
 
 
 
-\- Docker Desktop
+- Docker Desktop
 
-\- Minikube
+- Minikube
 
-\- kubectl
+- kubectl
 
-\- Windows PowerShell
+- Windows PowerShell
 
 
 
-\### Start the Kubernetes cluster
+### Start the Kubernetes cluster
 
 
 
@@ -193,7 +193,7 @@ kubectl create secret generic dvwa-db-secret `
 
 
 
-\### Deploy the application
+### Deploy the application
 
 
 
@@ -205,7 +205,7 @@ kubectl apply -f k8s/dvwa-stack.yaml
 
 
 
-\### Verify deployment
+### Verify deployment
 
 
 
@@ -221,7 +221,7 @@ kubectl get pvc -n dvwa
 
 
 
-\### Access DVWA
+### Access DVWA
 
 
 
@@ -245,13 +245,13 @@ Default DVWA credentials:
 
 
 
-\- Username: admin
+- Username: admin
 
-\- Password: password
+- Password: password
 
 
 
-\## 6. Security Demonstrations
+## 6. Security Demonstrations
 
 
 
@@ -259,107 +259,107 @@ All demonstrations were conducted in the locally deployed DVWA environment at th
 
 
 
-\### 6.1 SQL Injection
+### 6.1 SQL Injection
 
 
 
-\*\*Objective:\*\* Demonstrate how improperly handled user input can manipulate SQL queries.
+**Objective:** Demonstrate how improperly handled user input can manipulate SQL queries.
 
 
 
-\*\*Demonstration:\*\* Used the DVWA SQL Injection module to retrieve multiple database records through manipulated input.
+**Demonstration:** Used the DVWA SQL Injection module to retrieve multiple database records through manipulated input.
 
 
 
-\*\*Evidence:\*\*
+**Evidence:**
 
-\- `01-sqli-normal-input.png`
+- `01-sqli-normal-input.png`
 
-\- `02-sqli-normal-result.png`
+- `02-sqli-normal-result.png`
 
-\- `03-sqli-injection-result.png`
+- `03-sqli-injection-result.png`
 
 
 
-\*\*Mitigation:\*\*
+**Mitigation:**
 
-\- Use parameterized queries and prepared statements.
+- Use parameterized queries and prepared statements.
 
-\- Validate and sanitize input.
+- Validate and sanitize input.
 
-\- Apply least-privilege database permissions.
+- Apply least-privilege database permissions.
 
 
 
-\### 6.2 Command Injection
+### 6.2 Command Injection
 
 
 
-\*\*Objective:\*\* Demonstrate how untrusted user input can influence operating system commands executed by an application.
+**Objective:** Demonstrate how untrusted user input can influence operating system commands executed by an application.
 
 
 
-\*\*Demonstration:\*\* Used the DVWA Command Injection module and observed command execution output.
+**Demonstration:** Used the DVWA Command Injection module and observed command execution output.
 
 
 
-\*\*Evidence:\*\*
+**Evidence:**
 
-\- `01-command-injection-input.png`
+- `01-command-injection-input.png`
 
-\- `02-command-injection-normal-result.png`
+- `02-command-injection-normal-result.png`
 
-\- `03-command-injection-result.png`
+- `03-command-injection-result.png`
 
 
 
-\*\*Mitigation:\*\*
+**Mitigation:**
 
-\- Avoid passing user input directly to shell commands.
+- Avoid passing user input directly to shell commands.
 
-\- Use safe APIs instead of shell execution.
+- Use safe APIs instead of shell execution.
 
-\- Validate input against strict allowlists.
+- Validate input against strict allowlists.
 
-\- Run applications with restricted privileges.
+- Run applications with restricted privileges.
 
 
 
-\### 6.3 Cross-Site Request Forgery (CSRF)
+### 6.3 Cross-Site Request Forgery (CSRF)
 
 
 
-\*\*Objective:\*\* Demonstrate how an authenticated user's browser can be induced to submit an unwanted request.
+**Objective:** Demonstrate how an authenticated user's browser can be induced to submit an unwanted request.
 
 
 
-\*\*Demonstration:\*\* Used the DVWA CSRF module and a local HTML demonstration page to showcase the password-change workflow.
+**Demonstration:** Used the DVWA CSRF module and a local HTML demonstration page to showcase the password-change workflow.
 
 
 
-\*\*Evidence:\*\*
+**Evidence:**
 
-\- `01-csrf-input-page.png`
+- `01-csrf-input-page.png`
 
-\- `02-csrf-normal-password-change.png`
+- `02-csrf-normal-password-change.png`
 
-\- `03-csrf-demonstration-result.png`
+- `03-csrf-demonstration-result.png`
 
 
 
-\*\*Mitigation:\*\*
+**Mitigation:**
 
-\- Implement anti-CSRF tokens.
+- Implement anti-CSRF tokens.
 
-\- Configure SameSite cookie attributes.
+- Configure SameSite cookie attributes.
 
-\- Validate request origins.
+- Validate request origins.
 
-\- Require appropriate authentication for sensitive actions.
+- Require appropriate authentication for sensitive actions.
 
 
 
-\## 7. Kubernetes Security Considerations
+## 7. Kubernetes Security Considerations
 
 
 
@@ -371,21 +371,21 @@ Additional production security improvements would include:
 
 
 
-\- Network Policies to restrict pod communication.
+- Network Policies to restrict pod communication.
 
-\- Non-root containers.
+- Non-root containers.
 
-\- Read-only root filesystems where supported.
+- Read-only root filesystems where supported.
 
-\- Restricted RBAC permissions.
+- Restricted RBAC permissions.
 
-\- Image vulnerability scanning.
+- Image vulnerability scanning.
 
-\- Secure secret management.
+- Secure secret management.
 
 
 
-\## 8. Conclusion
+## 8. Conclusion
 
 
 
@@ -397,5 +397,5 @@ It provides practical exposure to containerised application deployment, Kubernet
 
 
 
-\*\*Note:\*\* DVWA is intentionally vulnerable and must only be used in an isolated testing environment. This deployment is intended for educational and security testing purposes, not production use.
+**Note:** DVWA is intentionally vulnerable and must only be used in an isolated testing environment. This deployment is intended for educational and security testing purposes, not production use.
 
