@@ -22,3 +22,6 @@ desktop.ini
 
 # Logs
 *.log
+
+# Local DVWA source (deployment uses the official container image)
+DVWA/
